@@ -28,9 +28,10 @@ class Settings(BaseSettings):
     # ---- OpenAI ----
     # SecretStr hides the key when printed or logged: it shows '**********'.
     openai_api_key: SecretStr | None = None
-    llm_model: str = "gpt-4o-mini"
+    llm_model: str = "qwen/qwen3.7-flash"
     temperature: float = 0.0
-    embedding_model: str = "text-embedding-3-small"
+    embedding_model: str = "openai/text-embedding-3-small"
+    openai_base_url: str = "https://openrouter.ai/api/v1"
 
     # ---- Vector store ----
     vector_store: Literal["chroma", "qdrant"] = "chroma"  # which database to use
