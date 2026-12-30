@@ -9,6 +9,7 @@ everything in one place. Next we refactor it into the modular app/ package.
 Run:  uv run python sections/01-basic-rag/naive_rag.py
 """
 
+import os
 import sys
 from pathlib import Path
 
@@ -24,8 +25,18 @@ sys.stdout.reconfigure(encoding="utf-8")  # print emojis safely on Windows conso
 ROOT = Path(__file__).resolve().parents[2]
 load_dotenv(ROOT / ".env")  # puts OPENAI_API_KEY into the environment
 
-llm = ChatOpenAI(model="gpt-4o-mini", temperature=0)
-embeddings = OpenAIEmbeddings(model="text-embedding-3-small")
+llm = ChatOpenAI(
+    model=os.getenv("LLM_MODEL", "qwen/qwen3.7-flash"),
+    temperature=float(os.getenv("TEMPERATURE", "0")),
+    base_url=os.getenv("OPENAI_BASE_URL", "https://openrouter.ai/api/v1"),
+    use_responses_api=False,
+    extra_body={"reasoning": {"enabled": False}},
+)
+embeddings = OpenAIEmbeddings(
+    model=os.getenv("EMBEDDING_MODEL", "openai/text-embedding-3-small"),
+    base_url=os.getenv("OPENAI_BASE_URL", "https://openrouter.ai/api/v1"),
+    check_embedding_ctx_length=False,
+)
 
 # 1. LOAD: read every markdown file into LangChain Documents
 documents = []

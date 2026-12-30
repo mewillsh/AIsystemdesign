@@ -43,7 +43,7 @@ def make_chroma(settings: Settings, embeddings: Embeddings) -> Chroma:
 def qdrant_client(url: str | None, api_key: str | None, path: str) -> QdrantClient:
     """One client per location. (Local mode locks its folder: one client per process.)"""
     if url:
-        return QdrantClient(url=url, api_key=api_key)  # a Qdrant server (Docker or cloud)
+        return QdrantClient(url=url, api_key=api_key,check_compatibility=False)  # a Qdrant server (Docker or cloud)
     if path == ":memory:":
         return QdrantClient(location=":memory:")  # nothing saved: tests
     client = QdrantClient(path=str(ROOT / path))  # embedded: a folder, no server needed
